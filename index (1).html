@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><title>এমসিকিউ প্রশ্ন নির্মাতা</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f4fb;--card:#fff;--tx:#1b2033;--mu:#6a7288;--pr:#5b4de0;--pr2:#2bb3a3;--ok:#16a34a;--no:#e11d48;--wa:#f59e0b;--bd:#e4e7f2;--sh:0 4px 18px rgba(60,60,120,.08);--fs:16px;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f111a;--card:#1a1d2b;--tx:#eceef7;--mu:#97a0b8;--pr:#8b82ff;--pr2:#38d0bd;--bd:#2a2f44;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f111a;--card:#1a1d2b;--tx:#eceef7;--mu:#97a0b8;--pr:#8b82ff;--pr2:#38d0bd;--bd:#2a2f44;--sh:none;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:70px;font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 54px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header h1{font-size:1.2rem;margin:0}header small{opacity:.85;display:block;font-size:.75rem}
+.hb button{background:rgba(255,255,255,.2);padding:6px 10px;margin-left:4px;border-radius:9px}
+.w{max-width:780px;margin:-40px auto 0;padding:0 14px 30px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+label{display:block;font-size:.8rem;color:var(--mu);margin:8px 0 3px}
+select,input,button{font:inherit;color:var(--tx)}
+select,input[type=number],input[type=text]{width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:11px;padding:10px 14px;background:var(--pr);color:#fff;cursor:pointer;font-weight:600}
+button.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}button:disabled{opacity:.5}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding:6px;background:var(--card);border-radius:14px;box-shadow:var(--sh);position:sticky;top:0;z-index:5}
+.tabs button{white-space:nowrap;background:transparent;color:var(--mu);padding:8px 12px}.tabs button.on{background:var(--pr);color:#fff}
+.th{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.th div{position:relative}.th img{height:64px;border-radius:8px;border:1px solid var(--bd)}
+.q{font-weight:600;margin-bottom:8px}
+.o{display:flex;gap:8px;align-items:flex-start;padding:9px 10px;border:1px solid var(--bd);border-radius:11px;margin:6px 0;cursor:pointer}
+.o.sel{border-color:var(--pr);background:color-mix(in srgb,var(--pr) 13%,transparent)}
+.o.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.o.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,transparent)}
+.b{display:inline-flex;width:24px;height:24px;border:1.5px solid var(--mu);border-radius:50%;align-items:center;justify-content:center;font-size:.75rem;flex:none}
+.b.f{background:var(--tx);border-color:var(--tx);color:var(--tx)}
+.omr{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 16px}
+.om{display:flex;gap:6px;align-items:center;padding:3px 0;border-bottom:1px dotted var(--bd)}.om span:first-child{width:28px;font-size:.8rem;color:var(--mu)}.om .b{cursor:pointer}
+.ex{font-size:.88rem;color:var(--mu);margin-top:6px}
+.sc{font-size:2.4rem;font-weight:700;color:var(--pr);line-height:1.1}
+.bar{height:8px;border-radius:6px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--pr2))}
+.mu{color:var(--mu);font-size:.8rem}.err{color:var(--no)}.hid{display:none}pre{white-space:pre-wrap;font-family:inherit}
+.tb{position:sticky;top:56px;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tm{font-weight:700;font-size:1.2rem;color:var(--pr)}.tm.low{color:var(--no)}
+.nav{display:flex;flex-wrap:wrap;gap:6px}.nav button{width:36px;height:36px;padding:0;background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.nav .a{background:var(--pr);color:#fff}.nav .fl{outline:2px solid var(--wa)}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;background:var(--pr);color:#fff;font-size:.8rem}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.gr div{background:var(--bg);border-radius:12px;padding:8px}.gr b{display:block;font-size:1.3rem}
+@media print{.tabs,header,.noprint{display:none!important}.w{margin:0}.card{box-shadow:none}body{background:#fff;color:#000}.b.f{background:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header><div><h1>📚 এমসিকিউ প্রশ্ন নির্মাতা</h1><small>বইয়ের ছবি থেকে AI পরীক্ষা • SSC / HSC</small></div>
+<div class="hb"><button id="fm">A−</button><button id="fp">A+</button><button id="tg">🌓</button></div></header>
+<div class="w">
+<div class="tabs"><button data-t="mk" class="on">তৈরি</button><button data-t="ex">পরীক্ষা</button><button data-t="omr">OMR</button><button data-t="rs">ফলাফল</button><button data-t="pg">প্রগতি</button><button data-t="sh">শীট</button><button data-t="rf">রিসোর্স</button></div>
+<section id="mk"><div class="card">
+<div class="row"><div><label>স্তর / শ্রেণি</label><select id="lv"><option>এসএসসি (নবম-দশম)</option><option>এইচএসসি (একাদশ-দ্বাদশ)</option><option>নবম শ্রেণি</option><option>দশম শ্রেণি</option><option>একাদশ শ্রেণি</option><option>দ্বাদশ শ্রেণি</option><option>অষ্টম শ্রেণি</option><option>ষষ্ঠ-সপ্তম শ্রেণি</option></select></div>
+<div><label>প্রশ্নের সংখ্যা</label><input id="n" type="number" min="3" max="30" value="10"></div></div>
+<div class="row"><div><label>কঠিনতা</label><select id="df"><option>সহজ</option><option selected>মধ্যম</option><option>কঠিন</option><option>মিশ্র (বোর্ড স্ট্যান্ডার্ড)</option></select></div>
+<div><label>বিষয়/অধ্যায় (ঐচ্ছিক)</label><input id="sj" type="text" placeholder="যেমন: পদার্থবিজ্ঞান, ২য় অধ্যায়"></div></div>
+<details style="margin-top:8px"><summary>⚙️ AI সেটিংস (API Key)</summary><div class="row"><div><label>AI প্রোভাইডার</label><select id="prov"><option value="gemini">Google Gemini (ফ্রি কী পাওয়া যায়)</option><option value="claude">Anthropic Claude</option></select></div><div><label>মডেল (ফাঁকা = ডিফল্ট)</label><input id="mdl" type="text" list="mdls" placeholder="gemini-2.5-flash"><datalist id="mdls"><option value="gemini-2.5-flash"><option value="gemini-2.5-pro"><option value="gemini-2.5-flash-lite"></datalist></div></div><label>API Key (শুধু আপনার ব্রাউজারে থাকে)</label><input id="key" type="password" autocomplete="off"><button type="button" class="g" id="tk" style="margin-top:8px">🔑 কী পরীক্ষা করুন</button> <span id="tkm" class="mu"></span></details>
+<label>কাজের ধরন</label><select id="wk"><option value="gen">📖 বইয়ের পাতা থেকে নতুন MCQ বানাও</option><option value="ana">📝 প্রশ্নপত্রের ছবি থেকে MCQ বের করে সমাধান ও বিশ্লেষণ করো</option></select>
+<label>বইয়ের/প্রশ্নপত্রের ছবি (একাধিক)</label><input id="fl" type="file" accept="image/*" multiple><div class="th" id="th"></div>
+<label><input id="ap" type="checkbox"> আগের প্রশ্নগুলোর সাথে যোগ করো (নইলে নতুন সেট হবে)</label><br>
+<button id="go">✨ AI দিয়ে প্রশ্ন বানাও</button> <span id="st" class="mu"></span></div><div id="pv"></div></section>
+<section id="ex" class="hid"></section><section id="omr" class="hid"></section><section id="rs" class="hid"></section><section id="pg" class="hid"></section><section id="sh" class="hid"></section><section id="rf" class="hid"></section>
+</div>
+<script>
+const L=['ক','খ','গ','ঘ'],bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),$=s=>document.querySelector(s);
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let qs=ld('mcq_cur',[]),ans=qs.map(()=>-1),flg=qs.map(()=>false),done=false,started=false,tm=null,left=0,total=0,t0=0,last=null,cur='mk',imgs=[],sample=null,dl=null;
+let cfg=Object.assign({mode:'exam',min:15,neg:0.25,shuf:true},ld('mcq_cfg',{}));
+const R=document.documentElement,th=ld('mcq_th',null),fs=ld('mcq_fs',16);if(th)R.dataset.theme=th;R.style.setProperty('--fs',fs+'px');
+$('#tg').onclick=()=>{const d=(R.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark';R.dataset.theme=d;sv('mcq_th',d)};
+let f0=fs;const fz=d=>{f0=Math.max(13,Math.min(22,f0+d));R.style.setProperty('--fs',f0+'px');sv('mcq_fs',f0)};$('#fm').onclick=()=>fz(-1);$('#fp').onclick=()=>fz(1);
+const ANA=(lv,n)=>`তুমি ${lv} স্তরের অভিজ্ঞ বাংলাদেশি শিক্ষক। সংযুক্ত ছবিতে থাকা প্রশ্নপত্র থেকে সর্বোচ্চ ${n}টি বহুনির্বাচনি প্রশ্ন (MCQ) বের করো। প্রতিটি প্রশ্ন নিজে সমাধান করে সঠিক উত্তর নির্ধারণ করো এবং ব্যাখ্যা দাও (কেন সঠিক, ভুলগুলো কেন ভুল)। ছবিতে MCQ না থাকলে ছবির বিষয়বস্তু থেকে প্রশ্ন বানাও। ভাষা বাংলা।
+শুধু JSON array ফেরত দাও: [{"q":"প্রশ্ন","o":["ক","খ","গ","ঘ"],"a":0,"e":"ব্যাখ্যা","t":"টপিক","k":"জ্ঞানমূলক/অনুধাবন/প্রয়োগ/উচ্চতর দক্ষতা"}] — a হলো সঠিক অপশনের ইনডেক্স (০-৩)।`;
+const b64=b=>new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
+sample=async(p,o={})=>{const K=ld('mcq_key',''),P=ld('mcq_prov','gemini'),M=ld('mcq_mdl','');if(!K)throw new Error('আগে ওপরে API Key বসান।');
+const im=await Promise.all((o.images||[]).map(b64));let r,j;
+if(P==='gemini'){r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+(M||'gemini-2.5-flash')+':generateContent?key='+encodeURIComponent(K),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:p},...im.map(d=>({inline_data:{mime_type:'image/jpeg',data:d}}))]}],generationConfig:o.json?{responseMimeType:'application/json'}:undefined})});j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);return{text:j.candidates[0].content.parts.map(x=>x.text||'').join('')}}
+r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':K,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:M||'claude-sonnet-5-5',max_tokens:8000,messages:[{role:'user',content:[...im.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:p}]}]})});j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);return{text:j.content.map(x=>x.text||'').join('')}};
+function E(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function tab(t){cur=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['mk','ex','omr','rs','pg','sh','rf'].forEach(k=>$('#'+k).classList.toggle('hid',k!==t));scrollTo(0,0)}
+function shrink(f){return new Promise(r=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>r({b,u}),'image/jpeg',.8)};i.src=u})}
+function thumbs(){const t=$('#th');t.replaceChildren();imgs.forEach((o,i)=>{const d=E('div'),im=E('img'),x=E('button','g','✕');im.src=o.u;x.style.cssText='position:absolute;top:2px;right:2px;padding:0 6px';x.onclick=()=>{imgs.splice(i,1);thumbs()};d.append(im,x);t.append(d)})}
+$('#fl').onchange=async e=>{for(const f of e.target.files)imgs.push(await shrink(f));e.target.value='';thumbs()};
+$('#go').onclick=async()=>{const st=$('#st');st.className='mu';
+if(!sample){st.textContent='AI সুবিধা চালু নেই।';st.className='err';return}
+if(!imgs.length){st.textContent='আগে বইয়ের ছবি দিন।';st.className='err';return}
+const n=+$('#n').value||10,wk=$('#wk').value,p=wk==='ana'?ANA($('#lv').value,n):`তুমি বাংলাদেশের জাতীয় শিক্ষাক্রম ও বোর্ড পরীক্ষার অভিজ্ঞ প্রশ্নকর্তা। সংযুক্ত বইয়ের পাতার ছবিগুলো পড়ে ${$('#lv').value} স্তরের উপযোগী, কঠিনতা "${$('#df').value}", ${n}টি বহুনির্বাচনি প্রশ্ন (MCQ) বানাও।${$('#sj').value?' বিষয়: '+$('#sj').value+'।':''}
+নিয়ম: শুধু ছবির বিষয়বস্তু থেকে প্রশ্ন; ঠিক ৪টি অপশন, একটিই সঠিক; জ্ঞানমূলক, অনুধাবন, প্রয়োগ ও উচ্চতর দক্ষতার মিশ্রণ; ভুল অপশনগুলো বিভ্রান্তিকর কিন্তু যুক্তিসঙ্গত; ভাষা বাংলা।
+শুধু JSON array ফেরত দাও (মার্কডাউন নয়): [{"q":"প্রশ্ন","o":["ক","খ","গ","ঘ"],"a":0,"e":"কেন সঠিক ও অন্যগুলো কেন ভুল","t":"ছোট টপিক নাম","k":"জ্ঞানমূলক"}] — a হলো সঠিক অপশনের ইনডেক্স (০-৩)।`;
+$('#go').disabled=true;st.textContent='ছবি বিশ্লেষণ হচ্ছে… একটু সময় লাগবে';
+try{const r=await sample(p,{images:imgs.map(o=>o.b),json:true,cache:false}),m=r.text.replace(/```json|```/g,'').match(/\[[\s\S]*\]/),a=JSON.parse(m[0]).filter(x=>x.q&&Array.isArray(x.o)&&x.o.length===4&&x.a>=0&&x.a<4);
+if(!a.length)throw 0;qs=$('#ap').checked?qs.concat(a):a;reset();st.textContent='✅ '+bn(a.length)+'টি প্রশ্ন তৈরি হয়েছে'}
+catch(e){st.textContent='প্রশ্ন বানানো যায়নি: '+(e&&e.message?e.message:'আরও স্পষ্ট ছবি দিয়ে আবার চেষ্টা করুন।');st.className='err'}
+$('#go').disabled=false};
+function reset(){clearInterval(tm);ans=qs.map(()=>-1);flg=qs.map(()=>false);done=false;started=false;draw()}
+const reveal=i=>done||(started&&cfg.mode==='practice'&&ans[i]>=0);
+function qcard(i,ctx){const q=qs[i],c=E('div','card');c.id='q'+i;const rv=ctx==='prev'||ctx==='rev'||reveal(i);
+const h=E('div','q',bn(i+1)+'। '+q.q);c.append(h);
+q.o.forEach((t,j)=>{let k='o';if(ctx==='prev'){if(j===q.a)k+=' right'}else if(rv){if(j===q.a)k+=' right';else if(ans[i]===j)k+=' wrong'}else if(ans[i]===j)k+=' sel';
+const o=E('div',k);o.append(E('span','b',L[j]),E('span','',t));if(ctx==='ex'&&!rv)o.onclick=()=>{ans[i]=j;draw(i)};c.append(o)});
+if(rv){c.append(E('div','ex','✔ সঠিক উত্তর: '+L[q.a]+(q.k?' • '+q.k:'')+(q.t?' • '+q.t:'')),E('div','ex',q.e||''))}
+if(ctx==='ex'&&!rv){const f=E('button','g',flg[i]?'🚩 রিভিউ তালিকায়':'🏳️ রিভিউয়ের জন্য চিহ্নিত');f.style.cssText='margin-top:6px;padding:5px 10px;font-size:.8rem';f.onclick=()=>{flg[i]=!flg[i];draw(i)};c.append(f)}
+if(rv)c.append(lk(q));
+if(ctx==='prev'){const x=E('button','g','🗑 বাদ দাও');x.style.cssText='margin-top:6px;padding:5px 10px;font-size:.8rem';x.onclick=()=>{qs.splice(i,1);reset()};c.append(x)}
+return c}
+const none=(id,m)=>$(id).replaceChildren(E('div','card mu',m));
+const lk=q=>{const d=E('div','th noprint'),t=encodeURIComponent(((q.t||'')+' '+q.q).slice(0,120));[['💬 Quora','https://www.quora.com/search?q='],['🔍 Google','https://www.google.com/search?q='],['▶️ YouTube','https://www.youtube.com/results?search_query=']].forEach(([n,u])=>{const a=E('a','pill',n);a.href=u+t;a.target='_blank';a.rel='noopener';a.style.cssText='text-decoration:none;background:var(--bg);color:var(--tx);border:1px solid var(--bd)';d.append(a)});
+const ab=E('button','g','🤖 AI বিশ্লেষণ'),out=E('pre','ex');ab.style.cssText='padding:2px 10px;font-size:.8rem';
+ab.onclick=async()=>{ab.disabled=true;out.textContent='বিশ্লেষণ হচ্ছে…';try{const r=await sample(`নিচের এমসিকিউটি বাংলায় সংক্ষেপে বিশ্লেষণ করো: ১) মূল ধারণা ২) সঠিক উত্তর কেন সঠিক ৩) প্রতিটি ভুল অপশন কেন ভুল ৪) সাধারণ ভুল ও মনে রাখার কৌশল ৫) কঠিনতা (সহজ/মধ্যম/কঠিন) ও ধরন।\nপ্রশ্ন: ${q.q}\nঅপশন: ${q.o.map((x,i)=>L[i]+') '+x).join(' | ')}\nসঠিক উত্তর: ${L[q.a]}`);out.textContent=r.text}catch(e){out.textContent=e.message}ab.disabled=false};
+d.append(ab);const w=E('div');w.append(d,out);return w};
+function sc(){let c=0,w=0,s=0;qs.forEach((q,i)=>{if(ans[i]<0)s++;else if(ans[i]===q.a)c++;else w++});return{c,w,s,m:c-w*cfg.neg}}
+function omrGrid(){const g=E('div','omr');qs.forEach((q,i)=>{const r=E('div','om');r.append(E('span','',bn(i+1)));L.forEach((l,j)=>{const b=E('span','b'+(ans[i]===j?' f':''),l);if(started&&!done&&!reveal(i))b.onclick=()=>{ans[i]=j;draw()};r.append(b)});g.append(r)});return g}
+function tick(){left--;const t=$('#tmr');if(t){t.textContent='⏱ '+bn(String(Math.floor(left/60)).padStart(2,'0'))+':'+bn(String(left%60).padStart(2,'0'));t.classList.toggle('low',left<60)}if(left<=0)finish()}
+function start(){cfg={mode:$('#md').value,min:+$('#mn').value||0,neg:+$('#ng').value,shuf:$('#sf').checked};sv('mcq_cfg',cfg);
+if(cfg.shuf)qs=qs.map(q=>{const ix=[0,1,2,3].sort(()=>Math.random()-.5);return{...q,o:ix.map(j=>q.o[j]),a:ix.indexOf(q.a)}}).sort(()=>Math.random()-.5);
+ans=qs.map(()=>-1);flg=qs.map(()=>false);done=false;started=true;t0=Date.now();total=left=cfg.min*60;clearInterval(tm);if(left>0)tm=setInterval(tick,1000);draw();scrollTo(0,0)}
+function finish(){clearInterval(tm);const s=sc(),n=qs.length,p=Math.max(0,Math.round(s.m/n*100));last={s,p,sec:Math.round((Date.now()-t0)/1000)};
+const h=ld('mcq_hist',[]);h.unshift({d:new Date().toLocaleDateString('bn-BD'),n,c:s.c,p,mode:cfg.mode});sv('mcq_hist',h.slice(0,30));done=true;started=false;draw();tab('rs')}
+const grade=p=>p>=80?'A+ (৫.০০)':p>=70?'A (৪.০০)':p>=60?'A- (৩.৫০)':p>=50?'B (৩.০০)':p>=40?'C (২.০০)':p>=33?'D (১.০০)':'F (অকৃতকার্য)';
+function exTab(){const ex=$('#ex');ex.replaceChildren();
+if(!started){const c=E('div','card');c.innerHTML='<b>পরীক্ষার সেটিংস</b><div class="row"><div><label>মোড</label><select id="md"><option value="exam">পরীক্ষা মোড (শেষে ফলাফল)</option><option value="practice">অনুশীলন (সাথে সাথে উত্তর)</option></select></div><div><label>সময় (মিনিট, ০ = সীমাহীন)</label><input id="mn" type="number" min="0" max="180"></div></div><div class="row"><div><label>ভুল উত্তরে নম্বর কাটা</label><select id="ng"><option value="0">নেই</option><option value="0.25">০.২৫</option><option value="0.5">০.৫</option></select></div><div><label>&nbsp;</label><label style="margin:0;padding-top:8px"><input id="sf" type="checkbox"> প্রশ্ন ও অপশন এলোমেলো</label></div></div>';
+const b=E('button','','▶️ পরীক্ষা শুরু করুন');b.style.marginTop='12px';b.onclick=start;c.append(b);ex.append(c);
+$('#md').value=cfg.mode;$('#mn').value=cfg.min;$('#ng').value=String(cfg.neg);$('#sf').checked=cfg.shuf;
+if(done)ex.append(E('div','card mu','আগের পরীক্ষা শেষ। ফলাফল দেখতে "ফলাফল" ট্যাবে যান।'));return}
+const tb=E('div','card tb'),t=E('span','tm');t.id='tmr';t.textContent=cfg.min?'⏱ …':'⏱ সীমাহীন';const an=ans.filter(x=>x>=0).length;
+const sb=E('button','','জমা দিন ('+bn(an)+'/'+bn(qs.length)+')');sb.onclick=()=>{const u=qs.length-an;if(!u||sb.dataset.c){finish()}else{sb.dataset.c=1;sb.textContent=bn(u)+'টি বাকি — আবার চাপুন';sb.style.background='var(--no)'}};tb.append(t,sb);ex.append(tb);if(cfg.min)tick(),left++;
+const nv=E('div','card nav');qs.forEach((_,i)=>{const b=E('button',(ans[i]>=0?'a ':'')+(flg[i]?'fl':''),bn(i+1));b.onclick=()=>$('#q'+i).scrollIntoView({behavior:'smooth'});nv.append(b)});ex.append(nv);
+qs.forEach((_,i)=>ex.append(qcard(i,'ex')))}
+function rsTab(){const rs=$('#rs');rs.replaceChildren();if(!done||!last){none('#rs','পরীক্ষা জমা দিলে ফলাফল ও বিশ্লেষণ দেখা যাবে।');return}
+const {s,p,sec}=last,c=E('div','card');c.append(E('div','sc',bn(Math.round(s.m*100)/100)+' / '+bn(qs.length)));c.append(E('span','pill','গ্রেড: '+grade(p)+' • '+bn(p)+'%'));
+const g=E('div','gr');g.style.marginTop='10px';[['✅ সঠিক',s.c],['❌ ভুল',s.w],['⬜ বাকি',s.s]].forEach(([a,b])=>{const d=E('div');d.append(E('b','',bn(b)),E('span','mu',a));g.append(d)});c.append(g,E('p','mu','সময় লেগেছে: '+bn(Math.floor(sec/60))+' মি '+bn(sec%60)+' সে • নেগেটিভ মার্কিং: '+bn(cfg.neg)));rs.append(c);
+const T={};qs.forEach((q,i)=>{const t=q.t||'সাধারণ';T[t]=T[t]||{a:0,b:0};T[t].b++;if(ans[i]===q.a)T[t].a++});
+const tc=E('div','card');tc.append(E('b','','টপিকভিত্তিক বিশ্লেষণ'));Object.entries(T).forEach(([t,v])=>{const pc=Math.round(v.a/v.b*100),r=E('div');r.style.margin='8px 0';r.append(E('div','',t+': '+bn(v.a)+'/'+bn(v.b)+' ('+bn(pc)+'%)'+(pc<60?' ⚠️ দুর্বল':'')));const bar=E('div','bar'),i=E('i');i.style.width=pc+'%';bar.append(i);r.append(bar);tc.append(r)});rs.append(tc);
+const ac=E('div','card'),ab=E('button','','🤖 AI দিয়ে ভুলের বিশ্লেষণ ও পড়ার পরামর্শ'),out=E('pre');ac.append(ab,out);
+ab.onclick=async()=>{ab.disabled=true;out.textContent='বিশ্লেষণ হচ্ছে…';const d=qs.map((q,i)=>`${i+1}। ${q.q} | সঠিক: ${L[q.a]} | পরীক্ষার্থী: ${ans[i]<0?'দেয়নি':L[ans[i]]} | টপিক: ${q.t||''}`).join('\n');
+try{const r=await sample('একজন শিক্ষক হিসেবে নিচের এমসিকিউ পরীক্ষার ফলাফল বাংলায় বিশ্লেষণ করো: ১) ভুলের সম্ভাব্য কারণ ২) দুর্বল টপিক ৩) ৫টি সংক্ষিপ্ত পড়ার পরামর্শ। উৎসাহব্যঞ্জক ও সংক্ষিপ্ত রাখো।\n'+d,{onText:x=>out.textContent=x.text,cache:false});out.textContent=r.text}catch(e){out.textContent='বিশ্লেষণ করা যায়নি।'}ab.disabled=false};rs.append(ac);
+const ar=E('div','card'),wr=qs.filter((q,i)=>ans[i]!==q.a);
+const b1=E('button','','🔁 সব আবার দিন'),b2=E('button','','🎯 শুধু ভুলগুলো আবার ('+bn(wr.length)+')');b1.onclick=()=>{reset();tab('ex')};b2.onclick=()=>{if(wr.length){qs=wr;reset();tab('ex')}};b2.disabled=!wr.length;b2.style.marginLeft='6px';ar.append(b1,b2);rs.append(ar);
+rs.append(E('h3','','উত্তর ও ব্যাখ্যা'));qs.forEach((_,i)=>rs.append(qcard(i,'rev2')))}
+function pgTab(){const pg=$('#pg');pg.replaceChildren();const h=ld('mcq_hist',[]),c=E('div','card');c.append(E('b','','📈 আমার অগ্রগতি'));
+if(!h.length)c.append(E('p','mu','এখনো কোনো পরীক্ষা দেওয়া হয়নি।'));else{const av=Math.round(h.reduce((a,x)=>a+x.p,0)/h.length),bs=Math.max(...h.map(x=>x.p));c.append(E('p','mu',`মোট ${bn(h.length)}টি পরীক্ষা • গড় ${bn(av)}% • সেরা ${bn(bs)}%`));
+h.slice(0,10).forEach(x=>{const r=E('div');r.style.margin='8px 0';r.append(E('div','mu',x.d+' • '+(x.mode==='practice'?'অনুশীলন':'পরীক্ষা')+' • '+bn(x.c)+'/'+bn(x.n)+' • '+bn(x.p)+'%'));const bar=E('div','bar'),i=E('i');i.style.width=x.p+'%';bar.append(i);r.append(bar);c.append(r)})}pg.append(c);
+const sc2=E('div','card'),sets=ld('mcq_sets',[]);sc2.append(E('b','','🗂 সংরক্ষিত প্রশ্নসেট'));
+if(qs.length){const nm=E('input');nm.type='text';nm.placeholder='সেটের নাম (যেমন: পদার্থ ২য় অধ্যায়)';nm.style.margin='8px 0';const sb=E('button','','💾 বর্তমান সেট সংরক্ষণ');sb.onclick=()=>{sets.unshift({n:nm.value||'সেট '+bn(sets.length+1),qs});sv('mcq_sets',sets.slice(0,15));pgTab()};sc2.append(nm,sb)}
+sets.forEach((s,i)=>{const r=E('div');r.style.cssText='display:flex;gap:6px;align-items:center;margin-top:8px';const l=E('span','',s.n+' ('+bn(s.qs.length)+')');l.style.flex='1';const o=E('button','g','খুলুন'),d=E('button','g','🗑');o.onclick=()=>{qs=s.qs;reset();tab('ex')};d.onclick=()=>{sets.splice(i,1);sv('mcq_sets',sets);pgTab()};r.append(l,o,d);sc2.append(r)});
+if(!sets.length)sc2.append(E('p','mu','কোনো সেট সংরক্ষিত নেই।'));pg.append(sc2)}
+function csv(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',rows=[['নং','প্রশ্ন','ক','খ','গ','ঘ','সঠিক উত্তর','পরীক্ষার্থীর উত্তর (ক/খ/গ/ঘ)','নম্বর','টপিক','ধরন','ব্যাখ্যা']];
+qs.forEach((x,i)=>rows.push([i+1,x.q,...x.o,L[x.a],'',`=IF(TRIM(H${i+2})="",0,IF(TRIM(H${i+2})=G${i+2},1,-${cfg.neg}))`,x.t,x.k,x.e]));rows.push(['','','','','','','','মোট নম্বর',`=SUM(I2:I${qs.length+1})`,'','','']);return '\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')}
+const tsv=()=>qs.map((x,i)=>[i+1,x.q,...x.o,L[x.a],x.e].map(s=>String(s).replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+function shTab(){const s=$('#sh');s.replaceChildren();const c=E('div','card');c.append(E('b','','গুগল শীটে পরীক্ষা'),E('p','mu','১) CSV ডাউনলোড করুন ২) Google Sheets → File → Import → Upload। "পরীক্ষার্থীর উত্তর" কলামে ক/খ/গ/ঘ লিখলেই নম্বর ও মোট স্কোর অটো হবে।'));
+const a=E('button','','⬇️ CSV ডাউনলোড'),b=E('button','g','📋 কপি (শীটে পেস্ট)'),g=E('button','g','📄 নতুন গুগল শীট'),m=E('p','mu');
+a.onclick=async()=>{try{const u=URL.createObjectURL(new Blob([csv()],{type:'text/csv'})),z=document.createElement('a');z.href=u;z.download='mcq-exam.csv';document.body.append(z);z.click();z.remove();m.textContent='ডাউনলোড শুরু হয়েছে।'}catch(e){m.textContent='ডাউনলোড হয়নি — "কপি" ব্যবহার করুন।'}};
+b.onclick=async()=>{try{await navigator.clipboard.writeText(tsv());m.textContent='কপি হয়েছে, শীটে পেস্ট করুন।'}catch(e){m.textContent='কপি করা যায়নি।'}};g.onclick=()=>window.open('https://sheets.new','_blank');
+const r=E('div','th');r.append(a,b,g);c.append(r,m);s.append(c)}
+function rfTab(){const s=$('#rf');s.replaceChildren();const c=E('div','card');c.append(E('b','','🔗 অনলাইনে খুঁজুন'));const i=E('input');i.type='text';i.placeholder='টপিক বা প্রশ্ন লিখুন (যেমন: আলোর প্রতিফলন)';i.style.margin='8px 0';c.append(i);
+const S=[['Quora','https://www.quora.com/search?q='],['Google','https://www.google.com/search?q='],['YouTube','https://www.youtube.com/results?search_query='],['Khan Academy','https://www.khanacademy.org/search?page_search_query='],['উইকিপিডিয়া (বাংলা)','https://bn.wikipedia.org/w/index.php?search=']],r=E('div','th');
+S.forEach(([n,u])=>{const b=E('button','g',n);b.onclick=()=>{if(i.value.trim())window.open(u+encodeURIComponent(i.value.trim()),'_blank')};r.append(b)});c.append(r,E('p','mu','Quora-র কোনো সরাসরি এপিআই নেই, তাই বাটনে চাপলে ওই সাইটে আপনার টপিক খোঁজা হয়।'));s.append(c);
+const l=E('div','card');l.append(E('b','','📖 জনপ্রিয় শিক্ষা সাইট'));
+[['Quora','প্রশ্নোত্তর ও আলোচনা (বেশিরভাগ ইংরেজি)','https://www.quora.com'],['১০ মিনিট স্কুল','বাংলায় SSC/HSC লেকচার ও প্রশ্নব্যাংক','https://10minuteschool.com'],['Khan Academy','বিনামূল্যে বিজ্ঞান ও গণিতের ভিডিও পাঠ','https://www.khanacademy.org'],['NCTB','পাঠ্যবই ও কারিকুলাম','https://nctb.gov.bd'],['মুক্তপাঠ','সরকারি অনলাইন কোর্স','https://www.muktopaath.gov.bd'],['শিক্ষক বাতায়ন','শিক্ষকদের কনটেন্ট ও লেকচার শিট','https://www.teachers.gov.bd'],['Brainly','শিক্ষার্থীদের প্রশ্নোত্তর কমিউনিটি','https://brainly.com']].forEach(([n,d,u])=>{const a=E('a','',n+' — '+d);a.href=u;a.target='_blank';a.rel='noopener';a.style.cssText='display:block;padding:9px 0;border-bottom:1px dotted var(--bd);color:var(--pr);text-decoration:none';l.append(a)});s.append(l)}
+function draw(keep){sv('mcq_cur',qs);const y=scrollY;const pv=$('#pv');pv.replaceChildren();
+if(qs.length){const h=E('div','card');h.append(E('b','',bn(qs.length)+'টি প্রশ্ন (উত্তরসহ)'));pv.append(h);qs.forEach((_,i)=>pv.append(qcard(i,'prev')))}
+if(!qs.length){['#ex','#omr','#rs','#sh'].forEach(s=>none(s,'আগে "তৈরি" ট্যাবে প্রশ্ন বানান।'))}
+else{exTab();const om=$('#omr');om.replaceChildren();const oc=E('div','card');oc.append(E('b','','OMR শিট'),E('p','mu','নাম: ____________  রোল: ______  তারিখ: ________'),omrGrid(),E('p','mu noprint','প্রিন্ট/PDF: Export → PDF। পরীক্ষা চলাকালে বাবল ট্যাপ করেও উত্তর দেওয়া যায়।'));om.append(oc);rsTab();shTab()}
+pgTab();rfTab();if(keep!==undefined)scrollTo(0,y)}
+$('#prov').value=ld('mcq_prov','gemini');$('#mdl').value=ld('mcq_mdl','');$('#key').value=ld('mcq_key','');
+['prov','mdl','key'].forEach(i=>$('#'+i).oninput=()=>{sv('mcq_prov',$('#prov').value);sv('mcq_mdl',$('#mdl').value);sv('mcq_key',$('#key').value)});
+$('#tk').onclick=async()=>{const m=$('#tkm');m.textContent='পরীক্ষা হচ্ছে…';try{await sample('শুধু "ঠিক আছে" লেখো');m.textContent='✅ কী কাজ করছে'}catch(e){m.textContent='❌ '+e.message}};
+draw();
+</script></body></html>
